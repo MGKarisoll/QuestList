@@ -13,7 +13,7 @@ A quest tracker replacement for **WoW Forever**. It hides the default on-screen 
   4. Everything else (class quests and so on)
 - **Collapsible zones.** Click a zone heading to collapse or expand it. Each heading shows progress as `(completed/total)` and turns green when every quest in the zone is done. Collapsed zones are remembered.
 - **Quest item buttons.** Quests with a usable item get a button beside them, with its cooldown and charges shown.
-- **Tracker-style window.** Transparent, with no border. Hover to see a faint background, the close button and the resize grip. Drag the heading to move it. Clicks on empty space go through to the game world.
+- **Tracker-style window.** Transparent, with no border. Click the **+/−** before the "Quests" heading to collapse the whole list down to the heading. Hover to see a faint background, the close button and the resize grip. Drag the heading to move it. Clicks on empty space go through to the game world.
 - **Minimap button.** Click it to show or hide the list, right-click it for settings, and drag it around the minimap edge.
 - **Settings window.** Turn features on and off without slash commands.
 
@@ -34,6 +34,7 @@ If the addon shows as **out of date**, check your client's interface version wit
 |---|---|
 | Click a quest | Open it in the quest log |
 | Shift-click a quest | Track or untrack it |
+| Click **+/−** before "Quests" | Collapse or expand the whole list |
 | Click a zone heading or its **+/−** | Collapse or expand the zone |
 | Click **+/−** beside a quest | Collapse or expand its objectives |
 | Click a quest item button | Use the item |
@@ -74,7 +75,7 @@ All settings are saved per account in `QuestListDB`.
 ## Notes and limitations
 
 - **Combat.** Quest item buttons are secure buttons, so WoW won't let addons add, move or hide them during combat. While you're in combat:
-  - the window can't be moved, resized or closed
+  - the window can't be moved, resized, closed, or collapsed with its **+/−**
   - changes to the list (a new quest item, collapsing a zone) only reach the item buttons once combat ends
 - **Hiding the default tracker** also hides its own item buttons. QuestList's buttons replace them. Shift-click tracking still works, but it changes the hidden default tracker.
 - **Distances** are straight-line distances from you to each zone's center, not travel time. Inside instances your position isn't available, so other zones keep their quest log order.

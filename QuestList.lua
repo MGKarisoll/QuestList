@@ -18,6 +18,7 @@ local DEFAULTS = {
     height = 400,
     collapsed = {}, -- [headerTitle] = true for zones collapsed in our window
     collapsedQuests = {}, -- [questID or title] = true for quests with objectives hidden
+    minimized = false,    -- whole list collapsed down to the "Quests" heading
     minimap = { hide = false, angle = 225 }, -- angle in degrees around the minimap
     showObjectives = true, -- objective lines under each quest
     showLevels = true,     -- "[12]" before quest titles
@@ -36,6 +37,7 @@ local Refresh -- forward declaration (used by row click handlers)
 local ToggleSettings -- forward declaration (used by the minimap button)
 local SyncSettings   -- forward declaration: refresh settings checkboxes if open
 local UpdateScrollBar -- forward declaration (used by Refresh)
+local ApplyMinimized  -- forward declaration (used by the window's +/- icon)
 
 -- The window holds secure item buttons, so the game won't let us hide,
 -- move or resize it during combat. Returns true (and says so) if blocked.
@@ -661,6 +663,29 @@ end
 
 local HOVER_BG_ALPHA = 0.35
 
+-- Show the list or collapse it to the heading, per db.minimized.
+-- Hiding the list hides secure item buttons, which isn't allowed in
+-- combat; if that happens (e.g. /reload mid-fight) it waits for combat to end.
+local minimizeRegenFrame = CreateFrame("Frame")
+function ApplyMinimized()
+    if not frame then return end
+    if InCombatLockdown() then
+        minimizeRegenFrame:RegisterEvent("PLAYER_REGEN_ENABLED")
+        return
+    end
+    frame.scroll:SetShown(not db.minimized)
+    frame.minButton:SetNormalTexture(db.minimized and "Interface\\Buttons\\UI-PlusButton-Up"
+        or "Interface\\Buttons\\UI-MinusButton-Up")
+    -- The hover background covers just the heading when minimized.
+    frame.bg:ClearAllPoints()
+    frame.bg:SetAllPoints(db.minimized and frame.titleBar or frame)
+    frame.hoverDirty = true
+end
+minimizeRegenFrame:SetScript("OnEvent", function(self)
+    self:UnregisterEvent("PLAYER_REGEN_ENABLED")
+    ApplyMinimized()
+end)
+
 local function CreateMainFrame()
     -- A bare frame with no border or background, like the default tracker.
     -- The frame itself ignores the mouse so clicks on empty space go through
@@ -704,8 +729,22 @@ local function CreateMainFrame()
     -- Slightly larger heading font where the client has it.
     local titleFont = _G.GameFontNormalMed2 and "GameFontNormalMed2" or "GameFontNormal"
     frame.TitleText = titleBar:CreateFontString(nil, "OVERLAY", titleFont)
-    frame.TitleText:SetPoint("LEFT", 4, 0)
+    frame.TitleText:SetPoint("LEFT", 16, 0)
     frame.TitleText:SetText(L.TITLE)
+    frame.titleBar = titleBar
+
+    -- +/- icon before the heading: collapse the whole list to the heading.
+    local minButton = CreateFrame("Button", nil, titleBar)
+    minButton:SetSize(12, 12)
+    minButton:SetPoint("LEFT", 1, 0)
+    minButton:SetHighlightTexture("Interface\\Buttons\\UI-PlusButton-Hilight", "ADD")
+    minButton:SetScript("OnClick", function()
+        -- The list holds secure item buttons, so it can't be hidden in combat.
+        if BlockedByCombat() then return end
+        db.minimized = not db.minimized
+        ApplyMinimized()
+    end)
+    frame.minButton = minButton
 
     -- Close button (shown on hover). Escape doesn't close the window: it
     -- replaces the quest tracker, and hiding it in combat would be blocked.
@@ -769,24 +808,28 @@ local function CreateMainFrame()
     -- moving onto a row would otherwise count as leaving the window.
     -- A locked window shows none of this: it stays fully transparent.
     -- (Polling also means toggling the lock takes effect within 0.1s.)
+    -- When minimized only the heading counts, and there's no resize grip.
     local hovered, elapsedSince = nil, 0
     frame:SetScript("OnUpdate", function(self, elapsed)
         elapsedSince = elapsedSince + elapsed
         if elapsedSince < 0.1 then return end
         elapsedSince = 0
+        if self.hoverDirty then hovered, self.hoverDirty = nil, nil end
+        local area = db.minimized and self.titleBar or self
         local over = not db.locked
-            and (self:IsMouseOver() or (IsMouseButtonDown("LeftButton") and hovered))
+            and (area:IsMouseOver() or (IsMouseButtonDown("LeftButton") and hovered))
             or false
         if over ~= hovered then
             hovered = over
             self.bg:SetAlpha(over and HOVER_BG_ALPHA or 0)
             self.closeButton:SetShown(over)
-            self.grip:SetShown(over)
+            self.grip:SetShown(over and not db.minimized)
         end
     end)
     frame.closeButton:Hide()
     grip:Hide()
 
+    ApplyMinimized()
     frame:SetShown(db.shown)
 end
 
