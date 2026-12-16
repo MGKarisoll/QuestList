@@ -1,0 +1,11 @@
+{
+  "name": "questlist-tools",
+  "private": true,
+  "description": "Dev tools for the QuestList WoW addon (not shipped with the addon).",
+  "scripts": {
+    "check": "node check.js"
+  },
+  "dependencies": {
+    "luaparse": "^0.3.1"
+  }
+}

@@ -1,0 +1,9 @@
+# Dev tool dependencies (reinstall with: cd tools && npm install)
+tools/node_modules/
+
+# Editor / OS clutter
+.DS_Store
+Thumbs.db
+*.swp
+.vscode/
+.idea/

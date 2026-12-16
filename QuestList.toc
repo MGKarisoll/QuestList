@@ -1,0 +1,9 @@
+## Interface: 16001
+## Title: QuestList
+## Notes: A simple, movable list of the quests in your quest log.
+## Author: henadzi
+## Version: 0.1.0
+## SavedVariables: QuestListDB
+## IconTexture: Interface\Icons\INV_Misc_Book_08
+
+QuestList.lua
