@@ -1,6 +1,7 @@
 ## Interface: 16001
 ## Title: QuestList
 ## Notes: A simple, movable list of the quests in your quest log.
+## Category: Quests
 ## Author: henadzi
 ## Version: 0.1.0
 ## SavedVariables: QuestListDB
