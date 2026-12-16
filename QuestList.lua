@@ -18,6 +18,10 @@ local DEFAULTS = {
     height = 400,
     collapsed = {}, -- [headerTitle] = true for zones collapsed in our window
     minimap = { hide = false, angle = 225 }, -- angle in degrees around the minimap
+    showObjectives = true, -- objective lines under each quest
+    showLevels = true,     -- "[12]" before quest titles
+    sortZones = true,      -- location/event/profession ordering (off = quest log order)
+    locked = false,        -- window can't be moved or resized
 }
 
 local ROW_HEIGHT = 16
@@ -28,6 +32,8 @@ local db
 local frame, scrollChild
 local rows = {}
 local Refresh -- forward declaration (used by row click handlers)
+local ToggleSettings -- forward declaration (used by the minimap button)
+local SyncSettings   -- forward declaration: refresh settings checkboxes if open
 local UpdateScrollBar -- forward declaration (used by Refresh)
 
 -- The window holds secure item buttons, so the game won't let us hide,
@@ -352,11 +358,13 @@ local function CollectQuests()
     for _, g in ipairs(groups) do
         g.category, g.distance = ClassifyHeader(g.title, player)
     end
-    table.sort(groups, function(a, b)
-        if a.category ~= b.category then return a.category < b.category end
-        if a.distance ~= b.distance then return a.distance < b.distance end
-        return a.order < b.order
-    end)
+    if db.sortZones then
+        table.sort(groups, function(a, b)
+            if a.category ~= b.category then return a.category < b.category end
+            if a.distance ~= b.distance then return a.distance < b.distance end
+            return a.order < b.order
+        end)
+    end
 
     -- 4. Build the rows.
     local entries = {}
@@ -386,12 +394,14 @@ local function CollectQuests()
             for _, q in ipairs(g.quests) do
                 local suffix = q.isComplete and (" |cff00ff00(%s)|r"):format(L.COMPLETE) or ""
                 entries[#entries + 1] = {
-                    text = ("%s[%d] %s|r%s"):format(DifficultyColorCode(q.level), q.level or 0, q.title, suffix),
+                    text = db.showLevels
+                        and ("%s[%d] %s|r%s"):format(DifficultyColorCode(q.level), q.level or 0, q.title, suffix)
+                        or ("%s%s|r%s"):format(DifficultyColorCode(q.level), q.title, suffix),
                     logIndex = q.index,
                     questID = q.questID,
                     item = Q.Item(q.index, q.isComplete),
                 }
-                for _, obj in ipairs(Q.Objectives(q.index, q.questID)) do
+                for _, obj in ipairs(db.showObjectives and Q.Objectives(q.index, q.questID) or {}) do
                     local color = obj.finished and "|cff00ff00" or "|cffaaaaaa"
                     entries[#entries + 1] = {
                         text = ("%s- %s|r"):format(color, obj.text),
@@ -609,8 +619,12 @@ local function CreateMainFrame()
     frame:SetScript("OnShow", function()
         db.shown = true
         Refresh()
+        if SyncSettings then SyncSettings() end
     end)
-    frame:SetScript("OnHide", function() db.shown = false end)
+    frame:SetScript("OnHide", function()
+        db.shown = false
+        if SyncSettings then SyncSettings() end
+    end)
 
     -- Faint background, shown only while the mouse is over the window.
     frame.bg = frame:CreateTexture(nil, "BACKGROUND")
@@ -625,7 +639,7 @@ local function CreateMainFrame()
     titleBar:SetHeight(20)
     titleBar:RegisterForDrag("LeftButton")
     titleBar:SetScript("OnDragStart", function()
-        if not BlockedByCombat() then frame:StartMoving() end
+        if not db.locked and not BlockedByCombat() then frame:StartMoving() end
     end)
     titleBar:SetScript("OnDragStop", function()
         if InCombatLockdown() then return end
@@ -678,7 +692,7 @@ local function CreateMainFrame()
     grip:SetHighlightTexture("Interface\\ChatFrame\\UI-ChatIM-SizeGrabber-Highlight")
     grip:SetPushedTexture("Interface\\ChatFrame\\UI-ChatIM-SizeGrabber-Down")
     grip:SetScript("OnMouseDown", function(_, button)
-        if button == "LeftButton" and not BlockedByCombat() then
+        if button == "LeftButton" and not db.locked and not BlockedByCombat() then
             frame:StartSizing("BOTTOMRIGHT")
         end
     end)
@@ -708,7 +722,7 @@ local function CreateMainFrame()
             hovered = over
             self.bg:SetAlpha(over and HOVER_BG_ALPHA or 0)
             self.closeButton:SetShown(over)
-            self.grip:SetShown(over)
+            self.grip:SetShown(over and not db.locked)
         end
     end)
     frame.closeButton:Hide()
@@ -768,7 +782,11 @@ local function CreateMinimapButton()
     border:SetPoint("TOPLEFT")
 
     b:SetScript("OnClick", function(_, button)
-        if button == "LeftButton" then ToggleWindow() end
+        if button == "LeftButton" then
+            ToggleWindow()
+        elseif button == "RightButton" then
+            ToggleSettings()
+        end
     end)
     b:SetScript("OnDragStart", function(self)
         self:SetScript("OnUpdate", MinimapButtonOnDragUpdate)
@@ -780,6 +798,7 @@ local function CreateMinimapButton()
         GameTooltip:SetOwner(self, "ANCHOR_LEFT")
         GameTooltip:AddLine("QuestList")
         GameTooltip:AddLine(L.TIP_MINIMAP_TOGGLE, 0.8, 0.8, 0.8)
+        GameTooltip:AddLine(L.TIP_MINIMAP_SETTINGS, 0.8, 0.8, 0.8)
         GameTooltip:AddLine(L.TIP_MINIMAP_DRAG, 0.8, 0.8, 0.8)
         GameTooltip:Show()
     end)
@@ -851,6 +870,137 @@ regenFrame:SetScript("OnEvent", function(self)
 end)
 
 ---------------------------------------------------------------------------
+-- Settings: shared setters (used by slash commands and the settings window)
+---------------------------------------------------------------------------
+local function ResetWindow()
+    if BlockedByCombat() then return end
+    db.point = CopyTable(DEFAULTS.point)
+    db.width, db.height = DEFAULTS.width, DEFAULTS.height
+    local p = db.point
+    frame:ClearAllPoints()
+    frame:SetPoint(p[1], UIParent, p[2], p[3], p[4])
+    frame:SetSize(db.width, db.height)
+    frame:Show()
+    Say(L.RESET_DONE)
+end
+
+local function SetReplaceTracker(replace)
+    db.replaceTracker = replace
+    ApplyTrackerReplacement(not replace)
+    Say(replace and L.TRACKER_HIDDEN or L.TRACKER_RESTORED)
+    SyncSettings()
+end
+
+local function SetMinimapShown(show)
+    db.minimap.hide = not show
+    minimapButton:SetShown(show)
+    Say(show and L.MINIMAP_SHOWN or L.MINIMAP_HIDDEN)
+    SyncSettings()
+end
+
+---------------------------------------------------------------------------
+-- Settings window (right-click the minimap button, or /ql settings)
+---------------------------------------------------------------------------
+local settingsFrame
+local settingsChecks = {}
+
+-- Each option: label, current value, and what to do when it's toggled.
+-- A setter returning false means the change was refused (e.g. in combat).
+local OPTIONS = {
+    {
+        label = "OPT_SHOW_WINDOW",
+        get = function() return frame:IsShown() end,
+        set = function(v)
+            if BlockedByCombat() then return false end
+            frame:SetShown(v)
+        end,
+    },
+    {
+        label = "OPT_REPLACE_TRACKER",
+        get = function() return db.replaceTracker end,
+        set = function(v) SetReplaceTracker(v) end,
+    },
+    {
+        label = "OPT_SHOW_MINIMAP",
+        get = function() return not db.minimap.hide end,
+        set = function(v) SetMinimapShown(v) end,
+    },
+    {
+        label = "OPT_SHOW_OBJECTIVES",
+        get = function() return db.showObjectives end,
+        set = function(v) db.showObjectives = v; Refresh() end,
+    },
+    {
+        label = "OPT_SHOW_LEVELS",
+        get = function() return db.showLevels end,
+        set = function(v) db.showLevels = v; Refresh() end,
+    },
+    {
+        label = "OPT_SORT_ZONES",
+        get = function() return db.sortZones end,
+        set = function(v) db.sortZones = v; Refresh() end,
+    },
+    {
+        label = "OPT_LOCK_WINDOW",
+        get = function() return db.locked end,
+        set = function(v) db.locked = v end,
+    },
+}
+
+function SyncSettings()
+    if not (settingsFrame and settingsFrame:IsShown()) then return end
+    for _, check in ipairs(settingsChecks) do
+        check:SetChecked(check.option.get() and true or false)
+    end
+end
+
+local function CreateSettingsFrame()
+    local f = CreateFrame("Frame", "QuestListSettingsFrame", UIParent, "BasicFrameTemplateWithInset")
+    f:SetSize(320, 90 + #OPTIONS * 26)
+    f:SetPoint("CENTER")
+    f:SetFrameStrata("DIALOG")
+    f:SetClampedToScreen(true)
+    f:SetMovable(true)
+    f:EnableMouse(true)
+    f:RegisterForDrag("LeftButton")
+    f:SetScript("OnDragStart", f.StartMoving)
+    f:SetScript("OnDragStop", f.StopMovingOrSizing)
+    f:SetScript("OnShow", SyncSettings)
+    if f.TitleText then f.TitleText:SetText(L.SETTINGS_TITLE) end
+    tinsert(UISpecialFrames, f:GetName()) -- close with Escape
+
+    for i, option in ipairs(OPTIONS) do
+        local check = CreateFrame("CheckButton", nil, f, "UICheckButtonTemplate")
+        check:SetSize(26, 26)
+        check:SetPoint("TOPLEFT", 14, -30 - (i - 1) * 26)
+        check.option = option
+        local label = check:CreateFontString(nil, "OVERLAY", "GameFontHighlight")
+        label:SetPoint("LEFT", check, "RIGHT", 2, 1)
+        label:SetText(L[option.label])
+        check:SetScript("OnClick", function(self)
+            if option.set(self:GetChecked() and true or false) == false then
+                self:SetChecked(option.get() and true or false) -- refused: undo
+            end
+        end)
+        settingsChecks[#settingsChecks + 1] = check
+    end
+
+    local reset = CreateFrame("Button", nil, f, "UIPanelButtonTemplate")
+    reset:SetSize(220, 24)
+    reset:SetPoint("BOTTOM", 0, 14)
+    reset:SetText(L.BTN_RESET)
+    reset:SetScript("OnClick", ResetWindow)
+
+    f:Hide()
+    return f
+end
+
+function ToggleSettings()
+    settingsFrame = settingsFrame or CreateSettingsFrame()
+    settingsFrame:SetShown(not settingsFrame:IsShown())
+end
+
+---------------------------------------------------------------------------
 -- Events
 ---------------------------------------------------------------------------
 local events = CreateFrame("Frame")
@@ -901,23 +1051,13 @@ SlashCmdList.QUESTLIST = function(msg)
     msg = (msg or ""):lower():trim()
     if not frame then return end
     if msg == "reset" then
-        if BlockedByCombat() then return end
-        db.point = CopyTable(DEFAULTS.point)
-        db.width, db.height = DEFAULTS.width, DEFAULTS.height
-        local p = db.point
-        frame:ClearAllPoints()
-        frame:SetPoint(p[1], UIParent, p[2], p[3], p[4])
-        frame:SetSize(db.width, db.height)
-        frame:Show()
-        Say(L.RESET_DONE)
+        ResetWindow()
     elseif msg == "tracker" then
-        db.replaceTracker = not db.replaceTracker
-        ApplyTrackerReplacement(not db.replaceTracker)
-        Say(db.replaceTracker and L.TRACKER_HIDDEN or L.TRACKER_RESTORED)
+        SetReplaceTracker(not db.replaceTracker)
     elseif msg == "minimap" then
-        db.minimap.hide = not db.minimap.hide
-        minimapButton:SetShown(not db.minimap.hide)
-        Say(db.minimap.hide and L.MINIMAP_HIDDEN or L.MINIMAP_SHOWN)
+        SetMinimapShown(db.minimap.hide)
+    elseif msg == "settings" or msg == "config" or msg == "options" then
+        ToggleSettings()
     else
         ToggleWindow()
     end

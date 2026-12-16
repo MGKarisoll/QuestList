@@ -24,6 +24,16 @@ translations.enUS = {
     TRACKER_RESTORED = "default quest tracker restored.",
     MINIMAP_HIDDEN = "minimap button hidden.",
     MINIMAP_SHOWN = "minimap button shown.",
+    SETTINGS_TITLE = "QuestList Settings",
+    OPT_SHOW_WINDOW = "Show quest list",
+    OPT_REPLACE_TRACKER = "Replace the default quest tracker",
+    OPT_SHOW_MINIMAP = "Show minimap button",
+    OPT_SHOW_OBJECTIVES = "Show quest objectives",
+    OPT_SHOW_LEVELS = "Show quest levels",
+    OPT_SORT_ZONES = "Sort zones: location, events, professions",
+    OPT_LOCK_WINDOW = "Lock window position and size",
+    BTN_RESET = "Reset position and size",
+    TIP_MINIMAP_SETTINGS = "|cffffffffRight-click|r to open settings",
 }
 
 translations.ruRU = {
@@ -39,6 +49,16 @@ translations.ruRU = {
     TRACKER_RESTORED = "стандартный список заданий восстановлен.",
     MINIMAP_HIDDEN = "кнопка у миникарты скрыта.",
     MINIMAP_SHOWN = "кнопка у миникарты показана.",
+    SETTINGS_TITLE = "Настройки QuestList",
+    OPT_SHOW_WINDOW = "Показывать список заданий",
+    OPT_REPLACE_TRACKER = "Заменить стандартный список отслеживания",
+    OPT_SHOW_MINIMAP = "Показывать кнопку у миникарты",
+    OPT_SHOW_OBJECTIVES = "Показывать цели заданий",
+    OPT_SHOW_LEVELS = "Показывать уровни заданий",
+    OPT_SORT_ZONES = "Сортировать: местность, события, профессии",
+    OPT_LOCK_WINDOW = "Закрепить положение и размер окна",
+    BTN_RESET = "Сбросить положение и размер",
+    TIP_MINIMAP_SETTINGS = "|cffffffffПравый щелчок|r — открыть настройки",
 }
 
 translations.deDE = {
@@ -54,6 +74,16 @@ translations.deDE = {
     TRACKER_RESTORED = "Standard-Questverfolgung wiederhergestellt.",
     MINIMAP_HIDDEN = "Minikarten-Schaltfläche ausgeblendet.",
     MINIMAP_SHOWN = "Minikarten-Schaltfläche eingeblendet.",
+    SETTINGS_TITLE = "QuestList-Einstellungen",
+    OPT_SHOW_WINDOW = "Questliste anzeigen",
+    OPT_REPLACE_TRACKER = "Standard-Questverfolgung ersetzen",
+    OPT_SHOW_MINIMAP = "Minikarten-Schaltfläche anzeigen",
+    OPT_SHOW_OBJECTIVES = "Questziele anzeigen",
+    OPT_SHOW_LEVELS = "Queststufen anzeigen",
+    OPT_SORT_ZONES = "Sortieren: Gebiet, Events, Berufe",
+    OPT_LOCK_WINDOW = "Fensterposition und -größe sperren",
+    BTN_RESET = "Position und Größe zurücksetzen",
+    TIP_MINIMAP_SETTINGS = "|cffffffffRechtsklick|r öffnet die Einstellungen",
 }
 
 translations.frFR = {
@@ -69,6 +99,16 @@ translations.frFR = {
     TRACKER_RESTORED = "suivi des quêtes par défaut restauré.",
     MINIMAP_HIDDEN = "bouton de la minicarte masqué.",
     MINIMAP_SHOWN = "bouton de la minicarte affiché.",
+    SETTINGS_TITLE = "Options de QuestList",
+    OPT_SHOW_WINDOW = "Afficher la liste des quêtes",
+    OPT_REPLACE_TRACKER = "Remplacer le suivi des quêtes par défaut",
+    OPT_SHOW_MINIMAP = "Afficher le bouton de la minicarte",
+    OPT_SHOW_OBJECTIVES = "Afficher les objectifs des quêtes",
+    OPT_SHOW_LEVELS = "Afficher le niveau des quêtes",
+    OPT_SORT_ZONES = "Trier : zone, événements, métiers",
+    OPT_LOCK_WINDOW = "Verrouiller la position et la taille",
+    BTN_RESET = "Réinitialiser la position et la taille",
+    TIP_MINIMAP_SETTINGS = "|cffffffffClic droit|r pour ouvrir les options",
 }
 
 translations.esES = {
@@ -84,6 +124,16 @@ translations.esES = {
     TRACKER_RESTORED = "seguimiento de misiones predeterminado restaurado.",
     MINIMAP_HIDDEN = "botón del minimapa oculto.",
     MINIMAP_SHOWN = "botón del minimapa visible.",
+    SETTINGS_TITLE = "Opciones de QuestList",
+    OPT_SHOW_WINDOW = "Mostrar la lista de misiones",
+    OPT_REPLACE_TRACKER = "Sustituir el seguimiento de misiones predeterminado",
+    OPT_SHOW_MINIMAP = "Mostrar el botón del minimapa",
+    OPT_SHOW_OBJECTIVES = "Mostrar los objetivos de las misiones",
+    OPT_SHOW_LEVELS = "Mostrar el nivel de las misiones",
+    OPT_SORT_ZONES = "Ordenar: zona, eventos, profesiones",
+    OPT_LOCK_WINDOW = "Bloquear posición y tamaño de la ventana",
+    BTN_RESET = "Restablecer posición y tamaño",
+    TIP_MINIMAP_SETTINGS = "|cffffffffClic derecho|r para abrir las opciones",
 }
 translations.esMX = translations.esES
 
@@ -100,6 +150,16 @@ translations.ptBR = {
     TRACKER_RESTORED = "rastreador de missões padrão restaurado.",
     MINIMAP_HIDDEN = "botão do minimapa oculto.",
     MINIMAP_SHOWN = "botão do minimapa exibido.",
+    SETTINGS_TITLE = "Configurações do QuestList",
+    OPT_SHOW_WINDOW = "Mostrar a lista de missões",
+    OPT_REPLACE_TRACKER = "Substituir o rastreador de missões padrão",
+    OPT_SHOW_MINIMAP = "Mostrar o botão do minimapa",
+    OPT_SHOW_OBJECTIVES = "Mostrar os objetivos das missões",
+    OPT_SHOW_LEVELS = "Mostrar o nível das missões",
+    OPT_SORT_ZONES = "Ordenar: região, eventos, profissões",
+    OPT_LOCK_WINDOW = "Travar posição e tamanho da janela",
+    BTN_RESET = "Redefinir posição e tamanho",
+    TIP_MINIMAP_SETTINGS = "|cffffffffClique direito|r para abrir as configurações",
 }
 
 translations.itIT = {
@@ -115,6 +175,16 @@ translations.itIT = {
     TRACKER_RESTORED = "tracciamento missioni predefinito ripristinato.",
     MINIMAP_HIDDEN = "pulsante della minimappa nascosto.",
     MINIMAP_SHOWN = "pulsante della minimappa visibile.",
+    SETTINGS_TITLE = "Impostazioni di QuestList",
+    OPT_SHOW_WINDOW = "Mostra l'elenco delle missioni",
+    OPT_REPLACE_TRACKER = "Sostituisci il tracciamento missioni predefinito",
+    OPT_SHOW_MINIMAP = "Mostra il pulsante della minimappa",
+    OPT_SHOW_OBJECTIVES = "Mostra gli obiettivi delle missioni",
+    OPT_SHOW_LEVELS = "Mostra il livello delle missioni",
+    OPT_SORT_ZONES = "Ordina: zona, eventi, professioni",
+    OPT_LOCK_WINDOW = "Blocca posizione e dimensioni della finestra",
+    BTN_RESET = "Ripristina posizione e dimensioni",
+    TIP_MINIMAP_SETTINGS = "|cffffffffClic destro|r per aprire le impostazioni",
 }
 
 translations.koKR = {
@@ -130,6 +200,16 @@ translations.koKR = {
     TRACKER_RESTORED = "기본 퀘스트 추적기를 복원했습니다.",
     MINIMAP_HIDDEN = "미니맵 버튼을 숨겼습니다.",
     MINIMAP_SHOWN = "미니맵 버튼을 표시합니다.",
+    SETTINGS_TITLE = "QuestList 설정",
+    OPT_SHOW_WINDOW = "퀘스트 목록 표시",
+    OPT_REPLACE_TRACKER = "기본 퀘스트 추적기 대체",
+    OPT_SHOW_MINIMAP = "미니맵 버튼 표시",
+    OPT_SHOW_OBJECTIVES = "퀘스트 목표 표시",
+    OPT_SHOW_LEVELS = "퀘스트 레벨 표시",
+    OPT_SORT_ZONES = "정렬: 지역, 이벤트, 전문 기술",
+    OPT_LOCK_WINDOW = "창 위치 및 크기 고정",
+    BTN_RESET = "위치 및 크기 초기화",
+    TIP_MINIMAP_SETTINGS = "|cffffffff오른쪽 클릭|r: 설정 열기",
 }
 
 translations.zhCN = {
@@ -145,6 +225,16 @@ translations.zhCN = {
     TRACKER_RESTORED = "已恢复默认任务追踪器。",
     MINIMAP_HIDDEN = "小地图按钮已隐藏。",
     MINIMAP_SHOWN = "小地图按钮已显示。",
+    SETTINGS_TITLE = "QuestList 设置",
+    OPT_SHOW_WINDOW = "显示任务列表",
+    OPT_REPLACE_TRACKER = "替代默认任务追踪器",
+    OPT_SHOW_MINIMAP = "显示小地图按钮",
+    OPT_SHOW_OBJECTIVES = "显示任务目标",
+    OPT_SHOW_LEVELS = "显示任务等级",
+    OPT_SORT_ZONES = "排序：区域、活动、专业",
+    OPT_LOCK_WINDOW = "锁定窗口位置和大小",
+    BTN_RESET = "重置位置和大小",
+    TIP_MINIMAP_SETTINGS = "|cffffffff右键点击|r：打开设置",
 }
 
 translations.zhTW = {
@@ -160,6 +250,16 @@ translations.zhTW = {
     TRACKER_RESTORED = "已恢復預設任務追蹤器。",
     MINIMAP_HIDDEN = "小地圖按鈕已隱藏。",
     MINIMAP_SHOWN = "小地圖按鈕已顯示。",
+    SETTINGS_TITLE = "QuestList 設定",
+    OPT_SHOW_WINDOW = "顯示任務清單",
+    OPT_REPLACE_TRACKER = "取代預設任務追蹤器",
+    OPT_SHOW_MINIMAP = "顯示小地圖按鈕",
+    OPT_SHOW_OBJECTIVES = "顯示任務目標",
+    OPT_SHOW_LEVELS = "顯示任務等級",
+    OPT_SORT_ZONES = "排序：區域、活動、專業",
+    OPT_LOCK_WINDOW = "鎖定視窗位置和大小",
+    BTN_RESET = "重設位置和大小",
+    TIP_MINIMAP_SETTINGS = "|cffffffff右鍵點擊|r：開啟設定",
 }
 
 -- Build ns.L: English, overlaid with the client's language.

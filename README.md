@@ -14,7 +14,8 @@ A quest tracker replacement for **WoW Forever**. It hides the default on-screen 
 - **Collapsible zones.** Click a zone heading to collapse or expand it. Each heading shows progress as `(completed/total)` and turns green when every quest in the zone is done. Collapsed zones are remembered.
 - **Quest item buttons.** Quests with a usable item get a button beside them, with its cooldown and charges shown.
 - **Tracker-style window.** Transparent, with no border. Hover to see a faint background, the close button and the resize grip. Drag the heading to move it. Clicks on empty space go through to the game world.
-- **Minimap button.** Click it to show or hide the list, and drag it around the minimap edge.
+- **Minimap button.** Click it to show or hide the list, right-click it for settings, and drag it around the minimap edge.
+- **Settings window.** Turn features on and off without slash commands.
 
 ## Installation
 
@@ -38,6 +39,7 @@ If the addon shows as **out of date**, check your client's interface version wit
 | Drag the heading | Move the window |
 | Drag the bottom-right corner (on hover) | Resize the window |
 | Click the minimap button | Show or hide the window |
+| Right-click the minimap button | Open or close the settings window |
 | Drag the minimap button | Move it around the minimap |
 
 ### Slash commands
@@ -48,6 +50,23 @@ If the addon shows as **out of date**, check your client's interface version wit
 | `/ql reset` | Move the window back below the minimap and restore its default size |
 | `/ql tracker` | Bring back the default quest tracker, or hide it again |
 | `/ql minimap` | Hide or show the minimap button |
+| `/ql settings` | Open or close the settings window (`/ql config` and `/ql options` also work) |
+
+### Settings
+
+Right-click the minimap button, or type `/ql settings`.
+
+| Option | Default | What it does |
+|---|---|---|
+| Show quest list | on | Show or hide the window (same as `/ql`) |
+| Replace the default quest tracker | on | Hide the game's own tracker (same as `/ql tracker`) |
+| Show minimap button | on | Same as `/ql minimap` |
+| Show quest objectives | on | Objective lines under each quest |
+| Show quest levels | on | The `[12]` before quest titles |
+| Sort zones: location, events, professions | on | Turn off to keep the game's quest log order |
+| Lock window position and size | off | Stops the window being dragged or resized |
+
+The **Reset position and size** button does the same as `/ql reset`. Escape closes the settings window.
 
 All settings are saved per account in `QuestListDB`.
 
