@@ -15,7 +15,7 @@ A quest tracker replacement for **WoW Forever**. It hides the default on-screen 
   Inside each zone, quests are listed from highest level to lowest.
 - **Collapsible zones.** Click a zone heading to collapse or expand it. Each heading shows progress as `(completed/total)` and turns green when every quest in the zone is done. Collapsed zones are remembered.
 - **Quest item buttons.** Quests with a usable item get a button beside them, with its cooldown and charges shown.
-- **Tracker-style window.** Transparent, with no border. Click the **+/−** before the "Quests" heading to collapse the whole list down to the heading. Hover to see a faint background, the close button and the resize grip. Drag the heading to move it. Clicks on empty space go through to the game world.
+- **Tracker-style window.** Transparent, with no border. Click the "Quests" heading (or its **+/−**) to collapse the whole list down to the heading. Hover to see a faint background, the close button and the resize grip. Drag the heading to move it. Clicks on empty space go through to the game world.
 - **Minimap button.** Click it to show or hide the list, right-click it for settings, and drag it around the minimap edge.
 - **Settings window.** Turn features on and off without slash commands.
 
@@ -36,7 +36,7 @@ If the addon shows as **out of date**, check your client's interface version wit
 |---|---|
 | Click a quest | Open it in the quest log |
 | Shift-click a quest | Track or untrack it |
-| Click **+/−** before "Quests" | Collapse or expand the whole list |
+| Click the "Quests" heading or its **+/−** | Collapse or expand the whole list |
 | Click a zone heading or its **+/−** | Collapse or expand the zone |
 | Click **+/−** beside a quest | Collapse or expand its objectives |
 | Click a quest item button | Use the item |

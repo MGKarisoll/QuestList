@@ -731,7 +731,8 @@ local function CreateMainFrame()
     titleBar:SetScript("OnDragStart", function()
         if not db.locked and not BlockedByCombat() then frame:StartMoving() end
     end)
-    titleBar:SetScript("OnDragStop", function()
+    titleBar:SetScript("OnDragStop", function(self)
+        self.dragStopTime = GetTime()
         if InCombatLockdown() then return end
         frame:StopMovingOrSizing()
         SavePosition()
@@ -748,13 +749,22 @@ local function CreateMainFrame()
     minButton:SetSize(12, 12)
     minButton:SetPoint("LEFT", 1, 0)
     minButton:SetHighlightTexture("Interface\\Buttons\\UI-PlusButton-Hilight", "ADD")
-    minButton:SetScript("OnClick", function()
+    local function ToggleMinimized()
         -- The list holds secure item buttons, so it can't be hidden in combat.
         if BlockedByCombat() then return end
         db.minimized = not db.minimized
         ApplyMinimized()
-    end)
+    end
+    minButton:SetScript("OnClick", ToggleMinimized)
     frame.minButton = minButton
+
+    -- Clicking anywhere on the heading does the same. Releasing the mouse
+    -- after dragging the window can also count as a click, so ignore
+    -- clicks that come right after a drag.
+    titleBar:SetScript("OnClick", function(self)
+        if self.dragStopTime and GetTime() - self.dragStopTime < 0.2 then return end
+        ToggleMinimized()
+    end)
 
     -- Close button (shown on hover). Escape doesn't close the window: it
     -- replaces the quest tracker, and hiding it in combat would be blocked.
