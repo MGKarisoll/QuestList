@@ -1,0 +1,8 @@
+package-as: QuestList
+
+ignore:
+  - .github
+  - .gitignore
+  - .pkgmeta
+  - README.md
+  - tools
