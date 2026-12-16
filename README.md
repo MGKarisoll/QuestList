@@ -11,6 +11,8 @@ A quest tracker replacement for **WoW Forever**. It hides the default on-screen 
   2. Events (Seasonal and holiday quests)
   3. Professions
   4. Everything else (class quests and so on)
+
+  Inside each zone, quests are listed from highest level to lowest.
 - **Collapsible zones.** Click a zone heading to collapse or expand it. Each heading shows progress as `(completed/total)` and turns green when every quest in the zone is done. Collapsed zones are remembered.
 - **Quest item buttons.** Quests with a usable item get a button beside them, with its cooldown and charges shown.
 - **Tracker-style window.** Transparent, with no border. Click the **+/−** before the "Quests" heading to collapse the whole list down to the heading. Hover to see a faint background, the close button and the resize grip. Drag the heading to move it. Clicks on empty space go through to the game world.

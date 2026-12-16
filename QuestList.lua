@@ -381,6 +381,16 @@ local function CollectQuests()
         end)
     end
 
+    -- Inside each group: highest level first; equal levels keep log order.
+    -- Quests without a level count as 0 and go last.
+    for _, g in ipairs(groups) do
+        table.sort(g.quests, function(a, b)
+            local la, lb = a.level or 0, b.level or 0
+            if la ~= lb then return la > lb end
+            return a.index < b.index
+        end)
+    end
+
     -- 4. Build the rows.
     local entries = {}
     for _, g in ipairs(groups) do
