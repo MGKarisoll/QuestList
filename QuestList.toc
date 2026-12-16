@@ -15,7 +15,7 @@
 ## Author: henadzi
 ## Version: 0.2.0
 ## SavedVariables: QuestListDB
-## IconTexture: Interface\Icons\INV_Misc_Book_08
+## IconTexture: Interface\AddOns\QuestList\Icon
 
 Locales.lua
 QuestList.lua
