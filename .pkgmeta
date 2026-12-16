@@ -1,5 +1,11 @@
 package-as: QuestList
 
+# Release notes come from CHANGELOG.md instead of being generated from
+# commit messages (which would include git trailers like Co-Authored-By).
+manual-changelog:
+  filename: CHANGELOG.md
+  markup-type: markdown
+
 ignore:
   - .github
   - .gitignore
