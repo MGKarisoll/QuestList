@@ -394,11 +394,11 @@ local function CollectQuests()
             for _, q in ipairs(g.quests) do
                 if q.isComplete then header.completed = header.completed + 1 end
             end
-            -- "[-] Zone (1/3)": 1 of 3 complete; green when all are done.
+            -- "Zone (1/3)": 1 of 3 complete; green when all are done.
+            -- The +/- icon beside it is drawn by the row's toggle button.
             local countColor = (header.count > 0 and header.completed == header.count)
                 and "|cff00ff00" or "|cffaaaaaa"
-            header.text = ("%s %s %s(%d/%d)|r"):format(
-                header.collapsed and "[+]" or "[-]",
+            header.text = ("%s %s(%d/%d)|r"):format(
                 g.title, countColor, header.completed, header.count)
             entries[#entries + 1] = header
         end
@@ -465,11 +465,12 @@ local function GetRow(index)
         row.toggle:SetSize(12, 12)
         row.toggle:SetPoint("LEFT", 1, 0)
         row.toggle:SetScript("OnClick", function()
-            local key = row.questKey
-            if key then
-                db.collapsedQuests[key] = not db.collapsedQuests[key] or nil
-                Refresh()
+            if row.headerTitle then
+                db.collapsed[row.headerTitle] = not db.collapsed[row.headerTitle] or nil
+            elseif row.questKey then
+                db.collapsedQuests[row.questKey] = not db.collapsedQuests[row.questKey] or nil
             end
+            Refresh()
         end)
         row:SetScript("OnClick", function(self)
             if self.headerTitle then
@@ -621,18 +622,21 @@ function Refresh()
         row.logIndex = entry.logIndex
         row.headerTitle = entry.headerTitle
         row.questKey = entry.questKey
-        if entry.hasToggle then
-            local tex = entry.questCollapsed and "Interface\\Buttons\\UI-PlusButton-Up"
-                or "Interface\\Buttons\\UI-MinusButton-Up"
-            row.toggle:SetNormalTexture(tex)
+        -- Indents: zone icon 1, zone text 16; quest icon 13, quest text 28;
+        -- objectives 40.
+        if entry.isHeader or entry.hasToggle then
+            local collapsed = entry.isHeader and entry.collapsed or entry.questCollapsed
+            row.toggle:SetNormalTexture(collapsed and "Interface\\Buttons\\UI-PlusButton-Up"
+                or "Interface\\Buttons\\UI-MinusButton-Up")
             row.toggle:SetHighlightTexture("Interface\\Buttons\\UI-PlusButton-Hilight", "ADD")
+            row.toggle:SetPoint("LEFT", entry.isHeader and 1 or 13, 0)
             row.toggle:Show()
         else
             row.toggle:Hide()
         end
         row.text:SetText(entry.text)
         row.text:SetFontObject(entry.isHeader and "GameFontNormal" or "GameFontHighlightSmall")
-        row.text:SetPoint("LEFT", entry.isHeader and 4 or entry.isObjective and 26 or 14, 0)
+        row.text:SetPoint("LEFT", entry.isHeader and 16 or entry.isObjective and 40 or 28, 0)
         -- Leave room on the right for the item button.
         row.text:SetPoint("RIGHT", entry.item and -(ITEM_BUTTON_SIZE + 6) or -4, 0)
         row:Show()

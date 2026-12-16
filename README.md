@@ -34,7 +34,7 @@ If the addon shows as **out of date**, check your client's interface version wit
 |---|---|
 | Click a quest | Open it in the quest log |
 | Shift-click a quest | Track or untrack it |
-| Click a zone heading | Collapse or expand the zone |
+| Click a zone heading or its **+/−** | Collapse or expand the zone |
 | Click **+/−** beside a quest | Collapse or expand its objectives |
 | Click a quest item button | Use the item |
 | Drag the heading | Move the window |
