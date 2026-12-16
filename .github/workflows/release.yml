@@ -1,0 +1,24 @@
+name: Package and Release
+
+on:
+  push:
+    tags:
+      - 'v*' # Сработает при создании тега вида v1.0.0
+
+permissions:
+  contents: write # Нужно для создания GitHub Release и загрузки zip
+
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0 # Нужно для генерации changelog из истории коммитов
+
+      - name: Package Addon
+        uses: BigWigsMods/packager@v2
+        env:
+          GITHUB_OAUTH: ${{ secrets.GITHUB_TOKEN }} # Нужно, чтобы packager создал GitHub Release
+          CF_API_KEY: ${{ secrets.CF_API_KEY }} # Опционально: для автозагрузки на CurseForge
