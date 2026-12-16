@@ -66,16 +66,42 @@ All settings are saved per account in `QuestListDB`.
 
 ## Development
 
-The addon is a single Lua file, with no libraries.
+The addon has no libraries: one Lua file for the code and one for translations.
 
 ```
 QuestList/
-├── QuestList.toc      addon metadata
+├── QuestList.toc      addon metadata (load order: Locales.lua, QuestList.lua)
+├── Locales.lua        translated text
 ├── QuestList.lua      all addon code
 └── tools/
     ├── check.js       Lua 5.1 syntax and scope checker
     └── package.json
 ```
+
+### Localization
+
+The addon's own text is translated for:
+- English
+- Russian
+- German
+- French
+- Spanish (Spain and Mexico)
+- Brazilian Portuguese
+- Italian
+- Korean
+- Simplified Chinese
+- Traditional Chinese
+
+Quest, zone, objective and profession names come from the game, so they're always in your client's language.
+
+To use translated text in the code:
+1. Add the string to the `enUS` table in `Locales.lua`.
+2. Use it in `QuestList.lua` as `L.YOUR_KEY`.
+3. Add a translation to as many other language tables as you can. Missing translations fall back to English.
+
+Keep `|cffffffff...|r` color codes and `%s` placeholders intact when translating. The AddOns list description is translated separately, with the `## Notes-xxXX:` lines in `QuestList.toc`.
+
+The translations haven't been reviewed by native speakers yet. Corrections are welcome.
 
 ### Checking the code
 

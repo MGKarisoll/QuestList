@@ -1,6 +1,12 @@
 -- QuestList: a movable window listing the quests in your quest log,
 -- replacing the default on-screen quest tracker.
 local ADDON_NAME, ns = ...
+local L = ns.L -- localized strings (Locales.lua)
+
+-- Chat message with the addon's colored prefix.
+local function Say(text)
+    print("|cff33ff99QuestList|r: " .. text)
+end
 
 local DEFAULTS = {
     shown = true,
@@ -28,7 +34,7 @@ local UpdateScrollBar -- forward declaration (used by Refresh)
 -- move or resize it during combat. Returns true (and says so) if blocked.
 local function BlockedByCombat()
     if InCombatLockdown() then
-        print("|cff33ff99QuestList|r: can't do that during combat.")
+        Say(L.COMBAT_BLOCKED)
         return true
     end
 end
@@ -378,7 +384,7 @@ local function CollectQuests()
 
         if not (header and header.collapsed) then
             for _, q in ipairs(g.quests) do
-                local suffix = q.isComplete and " |cff00ff00(Complete)|r" or ""
+                local suffix = q.isComplete and (" |cff00ff00(%s)|r"):format(L.COMPLETE) or ""
                 entries[#entries + 1] = {
                     text = ("%s[%d] %s|r%s"):format(DifficultyColorCode(q.level), q.level or 0, q.title, suffix),
                     logIndex = q.index,
@@ -438,8 +444,8 @@ local function GetRow(index)
             if not self.logIndex then return end
             GameTooltip:SetOwner(self, "ANCHOR_RIGHT")
             GameTooltip:AddLine(self.text:GetText())
-            GameTooltip:AddLine("|cffffffffClick|r to open in the quest log", 0.8, 0.8, 0.8)
-            GameTooltip:AddLine("|cffffffffShift-click|r to track / untrack", 0.8, 0.8, 0.8)
+            GameTooltip:AddLine(L.TIP_QUEST_OPEN, 0.8, 0.8, 0.8)
+            GameTooltip:AddLine(L.TIP_QUEST_TRACK, 0.8, 0.8, 0.8)
             GameTooltip:Show()
         end)
         row:SetScript("OnLeave", function() GameTooltip:Hide() end)
@@ -577,7 +583,7 @@ function Refresh()
     scrollChild:SetHeight(math.max(#entries * ROW_HEIGHT, 1))
     UpdateScrollBar()
     local numQuests = select(2, Q.NumEntries()) or 0
-    frame.TitleText:SetText(("Quests (%d)"):format(numQuests))
+    frame.TitleText:SetText(("%s (%d)"):format(L.TITLE, numQuests))
 end
 
 -- Show the scrollbar only when the list is taller than the window.
@@ -630,7 +636,7 @@ local function CreateMainFrame()
     local titleFont = _G.GameFontNormalMed2 and "GameFontNormalMed2" or "GameFontNormal"
     frame.TitleText = titleBar:CreateFontString(nil, "OVERLAY", titleFont)
     frame.TitleText:SetPoint("LEFT", 4, 0)
-    frame.TitleText:SetText("Quests")
+    frame.TitleText:SetText(L.TITLE)
 
     -- Close button (shown on hover). Escape doesn't close the window: it
     -- replaces the quest tracker, and hiding it in combat would be blocked.
@@ -773,8 +779,8 @@ local function CreateMinimapButton()
     b:SetScript("OnEnter", function(self)
         GameTooltip:SetOwner(self, "ANCHOR_LEFT")
         GameTooltip:AddLine("QuestList")
-        GameTooltip:AddLine("|cffffffffClick|r to show/hide the window", 0.8, 0.8, 0.8)
-        GameTooltip:AddLine("|cffffffffDrag|r to move this button", 0.8, 0.8, 0.8)
+        GameTooltip:AddLine(L.TIP_MINIMAP_TOGGLE, 0.8, 0.8, 0.8)
+        GameTooltip:AddLine(L.TIP_MINIMAP_DRAG, 0.8, 0.8, 0.8)
         GameTooltip:Show()
     end)
     b:SetScript("OnLeave", function() GameTooltip:Hide() end)
@@ -903,16 +909,15 @@ SlashCmdList.QUESTLIST = function(msg)
         frame:SetPoint(p[1], UIParent, p[2], p[3], p[4])
         frame:SetSize(db.width, db.height)
         frame:Show()
-        print("|cff33ff99QuestList|r: position and size reset.")
+        Say(L.RESET_DONE)
     elseif msg == "tracker" then
         db.replaceTracker = not db.replaceTracker
         ApplyTrackerReplacement(not db.replaceTracker)
-        print("|cff33ff99QuestList|r: default quest tracker " ..
-            (db.replaceTracker and "hidden (QuestList replaces it)." or "restored."))
+        Say(db.replaceTracker and L.TRACKER_HIDDEN or L.TRACKER_RESTORED)
     elseif msg == "minimap" then
         db.minimap.hide = not db.minimap.hide
         minimapButton:SetShown(not db.minimap.hide)
-        print("|cff33ff99QuestList|r: minimap button " .. (db.minimap.hide and "hidden." or "shown."))
+        Say(db.minimap.hide and L.MINIMAP_HIDDEN or L.MINIMAP_SHOWN)
     else
         ToggleWindow()
     end

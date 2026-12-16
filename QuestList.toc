@@ -1,10 +1,21 @@
 ## Interface: 16001
 ## Title: QuestList
-## Notes: A simple, movable list of the quests in your quest log.
+## Notes: Replaces the quest tracker with a sorted, collapsible quest list.
+## Notes-ruRU: Заменяет список отслеживания заданий сортированным сворачиваемым списком.
+## Notes-deDE: Ersetzt die Questverfolgung durch eine sortierte, einklappbare Questliste.
+## Notes-frFR: Remplace le suivi des quêtes par une liste de quêtes triée et repliable.
+## Notes-esES: Sustituye el seguimiento de misiones por una lista ordenada y plegable.
+## Notes-esMX: Sustituye el seguimiento de misiones por una lista ordenada y plegable.
+## Notes-ptBR: Substitui o rastreador de missões por uma lista ordenada e recolhível.
+## Notes-itIT: Sostituisce il tracciamento missioni con un elenco ordinato e comprimibile.
+## Notes-koKR: 퀘스트 추적기를 정렬되고 접을 수 있는 퀘스트 목록으로 대체합니다.
+## Notes-zhCN: 用可排序、可折叠的任务列表替代任务追踪器。
+## Notes-zhTW: 以可排序、可摺疊的任務清單取代任務追蹤器。
 ## Category: Quests
 ## Author: henadzi
 ## Version: 0.1.0
 ## SavedVariables: QuestListDB
 ## IconTexture: Interface\Icons\INV_Misc_Book_08
 
+Locales.lua
 QuestList.lua
