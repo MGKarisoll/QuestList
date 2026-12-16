@@ -1,0 +1,19 @@
+QuestList.toc
+  s_bcc119341b580c::t_86df2e64af91b2 4
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "82bf51fab97722b6e806d3b93449275a6b2de901",
+  "prompts": {},
+  "sessions": {
+    "s_bcc119341b580c": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "76366b29-d94f-4e56-b3a7-afd8a38c3697",
+        "model": "unknown"
+      },
+      "human_author": "Henadzi Miasnikou <henadzi.miasnikou@ventionteams.com>"
+    }
+  }
+}
