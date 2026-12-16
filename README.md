@@ -4,7 +4,7 @@ A quest tracker replacement for **WoW Forever**. It hides the default on-screen 
 
 ## Features
 
-- **Quests with objectives.** Every quest in your log, with its objectives listed underneath. Finished objectives turn green.
+- **Quests with objectives.** Every quest in your log, with its objectives listed underneath. Finished objectives turn green. Click the **+/−** beside a quest to collapse its objectives into a `(done/total)` count.
 - **Difficulty colors.** Quest titles are colored by difficulty, like the default quest log: red, orange, yellow, green, grey.
 - **Smart ordering.** Zone groups are sorted in this order:
   1. The zone you're in, then other zones by distance
@@ -35,6 +35,7 @@ If the addon shows as **out of date**, check your client's interface version wit
 | Click a quest | Open it in the quest log |
 | Shift-click a quest | Track or untrack it |
 | Click a zone heading | Collapse or expand the zone |
+| Click **+/−** beside a quest | Collapse or expand its objectives |
 | Click a quest item button | Use the item |
 | Drag the heading | Move the window |
 | Drag the bottom-right corner (on hover) | Resize the window |

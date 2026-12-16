@@ -17,6 +17,7 @@ local DEFAULTS = {
     width = 300,
     height = 400,
     collapsed = {}, -- [headerTitle] = true for zones collapsed in our window
+    collapsedQuests = {}, -- [questID or title] = true for quests with objectives hidden
     minimap = { hide = false, angle = 225 }, -- angle in degrees around the minimap
     showObjectives = true, -- objective lines under each quest
     showLevels = true,     -- "[12]" before quest titles
@@ -345,6 +346,18 @@ local function CollectQuests()
         end
     end
 
+    -- Forget collapsed state of quests that have left the log. Skipped when
+    -- the log reads as empty (it can, briefly, while the game is loading).
+    if #groups > 0 then
+        local present = {}
+        for _, g in ipairs(groups) do
+            for _, q in ipairs(g.quests) do present[q.questID or q.title] = true end
+        end
+        for key in pairs(db.collapsedQuests) do
+            if not present[key] then db.collapsedQuests[key] = nil end
+        end
+    end
+
     -- 2. Where is the player?
     local player = { zoneNames = {} }
     local zoneMapID, zoneName, playerMapID = GetPlayerZone()
@@ -393,15 +406,31 @@ local function CollectQuests()
         if not (header and header.collapsed) then
             for _, q in ipairs(g.quests) do
                 local suffix = q.isComplete and (" |cff00ff00(%s)|r"):format(L.COMPLETE) or ""
+                local objectives = db.showObjectives and Q.Objectives(q.index, q.questID) or {}
+                local questKey = q.questID or q.title
+                local questCollapsed = #objectives > 0 and db.collapsedQuests[questKey] and true or false
+                -- A collapsed quest shows its objective progress instead: "(1/3)".
+                if questCollapsed then
+                    local done = 0
+                    for _, obj in ipairs(objectives) do
+                        if obj.finished then done = done + 1 end
+                    end
+                    suffix = suffix .. (" |cffaaaaaa(%d/%d)|r"):format(done, #objectives)
+                end
                 entries[#entries + 1] = {
                     text = db.showLevels
                         and ("%s[%d] %s|r%s"):format(DifficultyColorCode(q.level), q.level or 0, q.title, suffix)
                         or ("%s%s|r%s"):format(DifficultyColorCode(q.level), q.title, suffix),
                     logIndex = q.index,
                     questID = q.questID,
+                    questKey = questKey,
+                    -- Only quests with objectives get a +/- toggle.
+                    hasToggle = #objectives > 0,
+                    questCollapsed = questCollapsed,
                     item = Q.Item(q.index, q.isComplete),
                 }
-                for _, obj in ipairs(db.showObjectives and Q.Objectives(q.index, q.questID) or {}) do
+                if questCollapsed then objectives = {} end
+                for _, obj in ipairs(objectives) do
                     local color = obj.finished and "|cff00ff00" or "|cffaaaaaa"
                     entries[#entries + 1] = {
                         text = ("%s- %s|r"):format(color, obj.text),
@@ -430,6 +459,18 @@ local function GetRow(index)
         row.text:SetJustifyH("LEFT")
         row.text:SetWordWrap(false) -- long lines end in "..." when the window is narrow
         row:SetHighlightTexture("Interface\\QuestFrame\\UI-QuestTitleHighlight", "ADD")
+
+        -- +/- button left of a quest title: show/hide its objectives.
+        row.toggle = CreateFrame("Button", nil, row)
+        row.toggle:SetSize(12, 12)
+        row.toggle:SetPoint("LEFT", 1, 0)
+        row.toggle:SetScript("OnClick", function()
+            local key = row.questKey
+            if key then
+                db.collapsedQuests[key] = not db.collapsedQuests[key] or nil
+                Refresh()
+            end
+        end)
         row:SetScript("OnClick", function(self)
             if self.headerTitle then
                 -- Collapse/expand this zone in our window only
@@ -579,6 +620,16 @@ function Refresh()
         row.questID = entry.questID
         row.logIndex = entry.logIndex
         row.headerTitle = entry.headerTitle
+        row.questKey = entry.questKey
+        if entry.hasToggle then
+            local tex = entry.questCollapsed and "Interface\\Buttons\\UI-PlusButton-Up"
+                or "Interface\\Buttons\\UI-MinusButton-Up"
+            row.toggle:SetNormalTexture(tex)
+            row.toggle:SetHighlightTexture("Interface\\Buttons\\UI-PlusButton-Hilight", "ADD")
+            row.toggle:Show()
+        else
+            row.toggle:Hide()
+        end
         row.text:SetText(entry.text)
         row.text:SetFontObject(entry.isHeader and "GameFontNormal" or "GameFontHighlightSmall")
         row.text:SetPoint("LEFT", entry.isHeader and 4 or entry.isObjective and 26 or 14, 0)
