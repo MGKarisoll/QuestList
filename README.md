@@ -64,7 +64,7 @@ Right-click the minimap button, or type `/ql settings`.
 | Show quest objectives | on | Objective lines under each quest |
 | Show quest levels | on | The `[12]` before quest titles |
 | Sort zones: location, events, professions | on | Turn off to keep the game's quest log order |
-| Lock window position and size | off | Stops the window being dragged or resized |
+| Lock window position and size | off | Stops the window being dragged or resized. It also stays fully transparent on hover: no background, close button or resize grip |
 
 The **Reset position and size** button does the same as `/ql reset`. Escape closes the settings window.
 

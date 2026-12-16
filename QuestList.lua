@@ -712,17 +712,21 @@ local function CreateMainFrame()
 
     -- Hover: fade in the background and show the controls. Polled because
     -- moving onto a row would otherwise count as leaving the window.
+    -- A locked window shows none of this: it stays fully transparent.
+    -- (Polling also means toggling the lock takes effect within 0.1s.)
     local hovered, elapsedSince = nil, 0
     frame:SetScript("OnUpdate", function(self, elapsed)
         elapsedSince = elapsedSince + elapsed
         if elapsedSince < 0.1 then return end
         elapsedSince = 0
-        local over = self:IsMouseOver() or (IsMouseButtonDown("LeftButton") and hovered)
+        local over = not db.locked
+            and (self:IsMouseOver() or (IsMouseButtonDown("LeftButton") and hovered))
+            or false
         if over ~= hovered then
             hovered = over
             self.bg:SetAlpha(over and HOVER_BG_ALPHA or 0)
             self.closeButton:SetShown(over)
-            self.grip:SetShown(over and not db.locked)
+            self.grip:SetShown(over)
         end
     end)
     frame.closeButton:Hide()
