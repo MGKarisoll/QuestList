@@ -1,0 +1,21 @@
+Locales.lua
+  s_4ca4c4526d92ad::t_258ceeebed1fa0 33,59,85,111,137,164,190,216,242,268
+QuestList.lua
+  s_4ca4c4526d92ad::t_65dad7d0d5f857 25,339,1061-1065,1139-1142,1161-1162
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "266e7e386434fdbd58fe6b7f1f8f352b048d848d",
+  "prompts": {},
+  "sessions": {
+    "s_4ca4c4526d92ad": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "6c6573d1-ae88-4ea3-a5ff-4109d90e4e3d",
+        "model": "claude-sonnet-5-5"
+      },
+      "human_author": "Henadzi Miasnikou <henadzi.miasnikou@ventionteams.com>"
+    }
+  }
+}
