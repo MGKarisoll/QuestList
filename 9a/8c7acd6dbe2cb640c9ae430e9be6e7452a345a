@@ -1,0 +1,21 @@
+CHANGELOG.md
+  s_4ca4c4526d92ad::t_be0a2206aba445 9-10
+QuestList.toc
+  s_4ca4c4526d92ad::t_99eb565d2bc901 16
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "9a8c7acd6dbe2cb640c9ae430e9be6e7452a345a",
+  "prompts": {},
+  "sessions": {
+    "s_4ca4c4526d92ad": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "6c6573d1-ae88-4ea3-a5ff-4109d90e4e3d",
+        "model": "claude-sonnet-5-5"
+      },
+      "human_author": "Henadzi Miasnikou <henadzi.miasnikou@ventionteams.com>"
+    }
+  }
+}
