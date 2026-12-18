@@ -370,6 +370,15 @@ local function CollectQuests()
     end
     player.continentID, player.x, player.y = GetPlayerWorldPos(playerMapID or zoneMapID)
 
+    -- Tracked-only mode: drop zones that have no tracked quests.
+    if db.trackedOnly then
+        local kept = {}
+        for _, g in ipairs(groups) do
+            if #g.quests > 0 then kept[#kept + 1] = g end
+        end
+        groups = kept
+    end
+
     -- 3. Sort groups.
     for _, g in ipairs(groups) do
         g.category, g.distance = ClassifyHeader(g.title, player)
