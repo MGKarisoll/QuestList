@@ -22,6 +22,7 @@ local DEFAULTS = {
     minimap = { hide = false, angle = 225 }, -- angle in degrees around the minimap
     showObjectives = true, -- objective lines under each quest
     showLevels = true,     -- "[12]" before quest titles
+    trackedOnly = false,   -- only list quests tracked on the objective tracker
     sortZones = true,      -- location/event/profession ordering (off = quest log order)
     locked = false,        -- window can't be moved or resized
 }
@@ -335,7 +336,7 @@ local function CollectQuests()
             if isHeader then
                 group = { title = title, quests = {}, order = #groups + 1 }
                 groups[#groups + 1] = group
-            else
+            elseif not db.trackedOnly or Q.IsWatched(i, questID) then
                 if not group then -- quests before any header
                     group = { quests = {}, order = #groups + 1 }
                     groups[#groups + 1] = group
@@ -1058,6 +1059,11 @@ local OPTIONS = {
         set = function(v) db.showLevels = v; Refresh() end,
     },
     {
+        label = "OPT_TRACKED_ONLY",
+        get = function() return db.trackedOnly end,
+        set = function(v) db.trackedOnly = v; Refresh() end,
+    },
+    {
         label = "OPT_SORT_ZONES",
         get = function() return db.sortZones end,
         set = function(v) db.sortZones = v; Refresh() end,
@@ -1130,6 +1136,10 @@ events:RegisterEvent("ADDON_LOADED")
 events:RegisterEvent("PLAYER_LOGIN")
 events:RegisterEvent("QUEST_LOG_UPDATE")
 events:RegisterEvent("BAG_UPDATE_COOLDOWN")
+-- Tracking changes (event names differ between client versions).
+for _, ev in ipairs({ "QUEST_WATCH_LIST_CHANGED", "QUEST_WATCH_UPDATE" }) do
+    pcall(events.RegisterEvent, events, ev)
+end
 -- Re-sort when the player changes zone, and when holiday data arrives.
 events:RegisterEvent("ZONE_CHANGED_NEW_AREA")
 events:RegisterEvent("ZONE_CHANGED")
@@ -1148,7 +1158,8 @@ events:SetScript("OnEvent", function(_, event, arg1)
         if C_Calendar and C_Calendar.OpenCalendar then C_Calendar.OpenCalendar() end
         RefreshCalendarEvents()
         Refresh()
-    elseif event == "QUEST_LOG_UPDATE" or event == "ZONE_CHANGED_NEW_AREA"
+    elseif event == "QUEST_LOG_UPDATE" or event == "QUEST_WATCH_LIST_CHANGED"
+        or event == "QUEST_WATCH_UPDATE" or event == "ZONE_CHANGED_NEW_AREA"
         or event == "ZONE_CHANGED" or event == "ZONE_CHANGED_INDOORS" then
         Refresh()
     elseif event == "CALENDAR_UPDATE_EVENT_LIST" then
