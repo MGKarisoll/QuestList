@@ -1,0 +1,21 @@
+QuestList.lua
+  s_4ca4c4526d92ad::t_673984a7692f43 373-381
+CHANGELOG.md
+  s_4ca4c4526d92ad::t_3c31c2da307fe8 9-11
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "3d29c01a3995a84d044e47577c7c63a68bc11145",
+  "prompts": {},
+  "sessions": {
+    "s_4ca4c4526d92ad": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "6c6573d1-ae88-4ea3-a5ff-4109d90e4e3d",
+        "model": "claude-sonnet-5-5"
+      },
+      "human_author": "Henadzi Miasnikou <henadzi.miasnikou@ventionteams.com>"
+    }
+  }
+}
