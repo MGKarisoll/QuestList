@@ -6,6 +6,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+## [0.3.0] - 2026-12-18
+
 ### Added
 - **Show only tracked quests** option in the settings window. When on, the list shows only quests tracked on the objective tracker (Shift-click a quest to track or untrack it). Zones with no tracked quests are hidden. Off by default.
 

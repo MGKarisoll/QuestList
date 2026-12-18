@@ -13,7 +13,7 @@
 ## Notes-zhTW: 以可排序、可摺疊的任務清單取代任務追蹤器。
 ## Category: Quests
 ## Author: henadzi
-## Version: 0.2.0
+## Version: 0.3.0
 ## SavedVariables: QuestListDB
 ## IconTexture: Interface\AddOns\QuestList\Icon
 
